@@ -40,7 +40,7 @@ app.post('/api/docommand', (req, res) => {
     const callResponse = new CallResponse(req.body.command, callRequest.phone);
 
     // Socket-on keresztüli JSON küldés
-  io.emit('command', req.body);
+  io.emit('command', callResponse);
     res.status(200).json(callResponse);
   }
 
